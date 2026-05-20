@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Polaroid Memories</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="Polaroid Memories">
+      <div class="flash" id="flash" aria-hidden="true"></div>
+
+      <section class="stage" aria-label="Kamera polaroid">
+        <div class="camera" id="camera" aria-label="Kamera">
+          <img
+            class="camera__img"
+            src="assets/camera.svg"
+            alt="Kamera polaroid"
+          />
+
+          <!-- Button area is positioned on top of the image (shutter area) -->
+          <button
+            class="shutter"
+            id="shutter"
+            type="button"
+            aria-label="Ambil foto"
+          ></button>
+
+          <div class="slot" aria-hidden="true"></div>
+        </div>
+
+        <div
+          class="polaroid"
+          id="polaroid"
+          aria-live="polite"
+          aria-label="Foto polaroid"
+          hidden
+        >
+          <div class="polaroid__photo">
+            <img
+              id="memoryImage"
+              class="polaroid__img"
+              src="assets/gf.jpg"
+              alt="Foto memori"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <div class="polaroid__caption">
+            <p class="polaroid__text" id="typedText"></p>
+            <button class="replay" id="replay" type="button" hidden>
+              Take again
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <audio id="bgm" src="assets/bakcsound.mp3" preload="auto" loop></audio>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
